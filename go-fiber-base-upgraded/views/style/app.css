@@ -1,0 +1,4 @@
+.centered-div {
+    display: grid;
+    place-items: center;
+}

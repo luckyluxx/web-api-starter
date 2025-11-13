@@ -1,0 +1,92 @@
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[37.420ms] [rows:1] SELECT count(*) FROM information_schema.tables WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND table_type = 'BASE TABLE'
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[0.478ms] [rows:1] SELECT CURRENT_DATABASE()
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[33.121ms] [rows:-] SELECT c.column_name, c.is_nullable = 'YES', c.udt_name, c.character_maximum_length, c.numeric_precision, c.numeric_precision_radix, c.numeric_scale, c.datetime_precision, 8 * typlen, c.column_default, pd.description, c.identity_increment FROM information_schema.columns AS c JOIN pg_type AS pgt ON c.udt_name = pgt.typname LEFT JOIN pg_catalog.pg_description as pd ON pd.objsubid = c.ordinal_position AND pd.objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = c.table_name AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = c.table_schema)) where table_catalog = 'FIBER_GO_WEB_API' AND table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users'
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.052ms] [rows:-] SELECT * FROM "dummy_users" LIMIT 5
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[14.520ms] [rows:-] SELECT constraint_name FROM information_schema.table_constraints tc JOIN information_schema.constraint_column_usage AS ccu USING (constraint_schema, constraint_catalog, table_name, constraint_name) JOIN information_schema.columns AS c ON c.table_schema = tc.constraint_schema AND tc.table_name = c.table_name AND ccu.column_name = c.column_name WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE') AND c.table_catalog = 'FIBER_GO_WEB_API' AND c.table_schema = CURRENT_SCHEMA() AND c.table_name = 'dummy_users' AND constraint_type = 'UNIQUE'
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[8.474ms] [rows:-] SELECT c.column_name, constraint_name, constraint_type FROM information_schema.table_constraints tc JOIN information_schema.constraint_column_usage AS ccu USING (constraint_schema, constraint_catalog, table_name, constraint_name) JOIN information_schema.columns AS c ON c.table_schema = tc.constraint_schema AND tc.table_name = c.table_name AND ccu.column_name = c.column_name WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE') AND c.table_catalog = 'FIBER_GO_WEB_API' AND c.table_schema = CURRENT_SCHEMA() AND c.table_name = 'dummy_users'
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.140ms] [rows:-] SELECT a.attname as column_name, format_type(a.atttypid, a.atttypmod) AS data_type
+		FROM pg_attribute a JOIN pg_class b ON a.attrelid = b.oid AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA())
+		WHERE a.attnum > 0 -- hide internal columns
+		AND NOT a.attisdropped -- hide deleted columns
+		AND b.relname = 'dummy_users'
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[3.568ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'id') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.068ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'created_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.217ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'updated_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.770ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'deleted_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.830ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'name') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.779ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'email') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 16:48:16 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[5.911ms] [rows:1] SELECT count(*) FROM pg_indexes WHERE tablename = 'dummy_users' AND indexname = 'idx_dummy_users_deleted_at' AND schemaname = CURRENT_SCHEMA()
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[3.788ms] [rows:1] SELECT count(*) FROM information_schema.tables WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND table_type = 'BASE TABLE'
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[0.482ms] [rows:1] SELECT CURRENT_DATABASE()
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[13.755ms] [rows:-] SELECT c.column_name, c.is_nullable = 'YES', c.udt_name, c.character_maximum_length, c.numeric_precision, c.numeric_precision_radix, c.numeric_scale, c.datetime_precision, 8 * typlen, c.column_default, pd.description, c.identity_increment FROM information_schema.columns AS c JOIN pg_type AS pgt ON c.udt_name = pgt.typname LEFT JOIN pg_catalog.pg_description as pd ON pd.objsubid = c.ordinal_position AND pd.objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = c.table_name AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = c.table_schema)) where table_catalog = 'FIBER_GO_WEB_API' AND table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users'
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[0.427ms] [rows:-] SELECT * FROM "dummy_users" LIMIT 5
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[10.409ms] [rows:-] SELECT constraint_name FROM information_schema.table_constraints tc JOIN information_schema.constraint_column_usage AS ccu USING (constraint_schema, constraint_catalog, table_name, constraint_name) JOIN information_schema.columns AS c ON c.table_schema = tc.constraint_schema AND tc.table_name = c.table_name AND ccu.column_name = c.column_name WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE') AND c.table_catalog = 'FIBER_GO_WEB_API' AND c.table_schema = CURRENT_SCHEMA() AND c.table_name = 'dummy_users' AND constraint_type = 'UNIQUE'
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[8.927ms] [rows:-] SELECT c.column_name, constraint_name, constraint_type FROM information_schema.table_constraints tc JOIN information_schema.constraint_column_usage AS ccu USING (constraint_schema, constraint_catalog, table_name, constraint_name) JOIN information_schema.columns AS c ON c.table_schema = tc.constraint_schema AND tc.table_name = c.table_name AND ccu.column_name = c.column_name WHERE constraint_type IN ('PRIMARY KEY', 'UNIQUE') AND c.table_catalog = 'FIBER_GO_WEB_API' AND c.table_schema = CURRENT_SCHEMA() AND c.table_name = 'dummy_users'
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.242ms] [rows:-] SELECT a.attname as column_name, format_type(a.atttypid, a.atttypmod) AS data_type
+		FROM pg_attribute a JOIN pg_class b ON a.attrelid = b.oid AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA())
+		WHERE a.attnum > 0 -- hide internal columns
+		AND NOT a.attisdropped -- hide deleted columns
+		AND b.relname = 'dummy_users'
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[6.382ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'id') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.929ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'created_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.524ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'updated_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.095ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'deleted_at') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.828ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'name') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[2.021ms] [rows:0] SELECT description FROM pg_catalog.pg_description WHERE objsubid = (SELECT ordinal_position FROM information_schema.columns WHERE table_schema = CURRENT_SCHEMA() AND table_name = 'dummy_users' AND column_name = 'email') AND objoid = (SELECT oid FROM pg_catalog.pg_class WHERE relname = 'dummy_users' AND relnamespace = (SELECT oid FROM pg_catalog.pg_namespace WHERE nspname = CURRENT_SCHEMA()))
+
+2025/10/31 17:31:08 /home/lucky/Workspace/personal/web-api-benchmark/go-fiber-base/database/database.go:24
+[1.605ms] [rows:1] SELECT count(*) FROM pg_indexes WHERE tablename = 'dummy_users' AND indexname = 'idx_dummy_users_deleted_at' AND schemaname = CURRENT_SCHEMA()

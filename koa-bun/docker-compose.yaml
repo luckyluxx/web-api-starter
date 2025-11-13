@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      target: prerelease # build up to prerelease so src and deps are available
+    image: bun-koa:dev
+    network_mode: host
+    user: "1000:1000" # optional: match your host UID to avoid perms issues
+    volumes:
+      - ./:/usr/src/app:delegated
+      - /usr/src/app/node_modules # keep image node_modules (anonymous volume)
+    working_dir: /usr/src/app
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "3000:3000"
+    command: bun start # swap to your dev start command (bun dev, bun run dev, etc.)
+    restart: unless-stopped
